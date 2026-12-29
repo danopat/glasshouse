@@ -1344,6 +1344,8 @@
  "home.preset.classicDesc": {"from": "Glasshouse Home as it comes", "text": "Glasshouse Home'un varsayılan hâli"},
  "home.preset.dock": {"from": "Bottom Dock", "text": "Alt Dok"},
  "home.preset.dockDesc": {"from": "Centred clock and app dock along the bottom", "text": "Ortalanmış saat ve altta uygulama doku"},
+ "home.preset.shelf": {"text": "Üst Raf", "from": "Top Shelf"},
+ "home.preset.shelfDesc": {"text": "Tam ekran duvar kâğıdının altında dock’lu uygulama ızgarası", "from": "App grid with a dock under a full-screen wallpaper"},
  "home.preset.full": {"from": "Full Dashboard", "text": "Tam Kontrol Paneli"},
  "home.preset.fullDesc": {"from": "Live preview and picture details", "text": "Canlı önizleme ve görüntü ayrıntıları"},
  "home.presets.desc": {"from": "Pick a preset as a starting point, then fine-tune any setting below. Your apps, inputs and wallpapers stay as they are.", "text": "Başlangıç noktası olarak bir hazır ayar seçin, ardından aşağıdaki ayarları dilediğiniz gibi düzenleyin. Uygulamalarınız, girişleriniz ve duvar kâğıtlarınız olduğu gibi kalır."},

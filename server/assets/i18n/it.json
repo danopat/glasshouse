@@ -4896,6 +4896,8 @@
  "home.preset.dockDesc": {"text": "Orologio centrato e barra delle app in basso", "from": "Centred clock and app dock along the bottom"},
  "home.preset.cards": {"text": "Schede app", "from": "App Cards"},
  "home.preset.cardsDesc": {"text": "Schede app ampie con bagliore sul fuoco", "from": "Wide app cards with focus glow"},
+ "home.preset.shelf": {"text": "Ripiano", "from": "Top Shelf"},
+ "home.preset.shelfDesc": {"text": "Griglia di app con dock sotto uno sfondo a tutto schermo", "from": "App grid with a dock under a full-screen wallpaper"},
  "home.preset.full": {"text": "Vista completa", "from": "Full Dashboard"},
  "home.preset.fullDesc": {"text": "Anteprima live e dettagli immagine", "from": "Live preview and picture details"},
  "srv.home.layoutExpected": {"text": "layout previsto", "from": "layout expected"},

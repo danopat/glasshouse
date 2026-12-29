@@ -281,6 +281,8 @@ var PRESET_KEYS = [
   'appCards', 'cardFade', 'focusPulse', 'livePreview', 'picture',
   'darkening'
 ];
+// standard, Alternative View, and the Top Shelf: a grid of app cards under the wallpaper.
+var VIEWS = ['standard', 'alternative', 'shelf'];
 var LAYOUT_PRESETS = [
   {
     id: 'classic',
@@ -310,6 +312,16 @@ var LAYOUT_PRESETS = [
       showClock: true, showLastOn: true, showAppCount: false, showAppLabels: false,
       appCards: true, cardFade: 40, focusPulse: true,
       livePreview: false, picture: false, darkening: 75
+    }
+  },
+  {
+    id: 'shelf',
+    settings: {
+      view: 'shelf', rowsBottom: false, centerRows: false,
+      clockPosition: 'auto', iconShape: 'auto',
+      showClock: true, showLastOn: true, showAppCount: false, showAppLabels: true,
+      appCards: true, cardFade: 0, focusPulse: false,
+      livePreview: false, picture: false, darkening: 60
     }
   },
   {
@@ -1144,7 +1156,7 @@ function normalise(raw) {
   if (wakeFix === 'reopen' && raw.remoteWakeFixSettled !== true) wakeFix = 'focus';
   if (WAKE_FIXES.indexOf(wakeFix) !== -1) d.remoteWakeFix = wakeFix;
   d.remoteWakeFixSettled = true;
-  d.view = raw.view === 'alternative' ? 'alternative' : 'standard';
+  d.view = VIEWS.indexOf(raw.view) !== -1 ? raw.view : 'standard';
   d.previewAlways = raw.previewAlways === true;
   d.previewInTile = raw.previewInTile === true;
   d.previewSize = PREVIEW_SIZES.indexOf(raw.previewSize) !== -1 ? raw.previewSize : 'small';

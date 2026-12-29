@@ -1436,6 +1436,8 @@
   "home.preset.classicDesc": {"text": "Glasshouse-startscherm zoals het standaard wordt geleverd", "from": "Glasshouse Home as it comes"},
   "home.preset.dock": {"text": "Onderbalk", "from": "Bottom Dock"},
   "home.preset.dockDesc": {"text": "Gecentreerde klok en app-dock onderaan", "from": "Centred clock and app dock along the bottom"},
+  "home.preset.shelf": {"text": "Bovenste plank", "from": "Top Shelf"},
+  "home.preset.shelfDesc": {"text": "Appraster met dock onder een schermvullende achtergrond", "from": "App grid with a dock under a full-screen wallpaper"},
   "home.preset.full": {"text": "Volledig bedieningspaneel", "from": "Full Dashboard"},
   "home.preset.fullDesc": {"text": "Livevoorbeeld en beelddetails", "from": "Live preview and picture details"},
   "home.presets.desc": {"text": "Kies een voorinstelling als startpunt en verfijn daarna elke instelling hieronder. Je apps, ingangen en achtergronden blijven zoals ze zijn.", "from": "Pick a preset as a starting point, then fine-tune any setting below. Your apps, inputs and wallpapers stay as they are."},

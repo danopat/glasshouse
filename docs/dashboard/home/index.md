@@ -59,6 +59,7 @@ A starting layout changes how Home looks, never your apps, inputs, channels or w
 | **Classic** | The clock on the left, every row and app names |
 | **Bottom Dock** | A centred clock with apps along the bottom, and no input or channel rows |
 | **App Cards** | Wide, see-through app cards, without channels or Recommended |
+| **Top Shelf** | A grid of app cards with a dock, under your wallpaper, much like Apple TV's home screen |
 | **Full Dashboard** | Every row, live preview and picture details |
 
 ## What is on screen

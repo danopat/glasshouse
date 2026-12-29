@@ -127,6 +127,10 @@ function homePresetMeta() {
       name: t('home.preset.cards', 'App Cards'),
       desc: t('home.preset.cardsDesc', 'Wide app cards with focus glow')
     },
+    shelf: {
+      name: t('home.preset.shelf', 'Top Shelf'),
+      desc: t('home.preset.shelfDesc', 'App grid with a dock under a full-screen wallpaper')
+    },
     full: {
       name: t('home.preset.full', 'Full Dashboard'),
       desc: t('home.preset.fullDesc', 'Live preview and picture details')
@@ -158,6 +162,7 @@ function renderHomePresetPreview(preset, st) {
   const c = (homeLayout && homeLayout.colours) || homeOwnLook(presets) || { text: '#ece7df', accent: '#e9ad55' };
   const hl = (homeLayout && homeLayout.tileHighlight) || homeHighlightDefault();
   const alt = s.view === 'alternative';
+  const shelf = s.view === 'shelf';
   const bottom = s.rowsBottom === true;
   const centred = s.centerRows === true;
   const cards = s.appCards === true;
@@ -165,8 +170,8 @@ function renderHomePresetPreview(preset, st) {
   const brightWall = typeof s.darkening === 'number' && s.darkening <= 55;
   const clockAt = ['left', 'center', 'right'].includes(s.clockPosition) ? ` clock-${s.clockPosition}` : '';
   const shape = !cards && ['square', 'squircle', 'circle', 'leaf', 'arch', 'drop'].includes(s.iconShape) ? ` shape-${s.iconShape}` : '';
-  const apps = homePreviewTiles(4);
-  const tiles = [0, 1, 2, 3].map(i => {
+  const apps = homePreviewTiles(shelf ? 8 : 4);
+  const tileList = (shelf ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3]).map(i => {
     const app = apps[i];
     const cls = `hm-gh-tile${i === 0 ? ' focus' : ''}`;
     if (cards) {
@@ -179,9 +184,10 @@ function renderHomePresetPreview(preset, st) {
     return app && app.icon
       ? `<span class="${cls}"><img src="${esc(api(app.icon))}" alt=""></span>`
       : `<span class="${cls}"><i class="hm-gh-glyph"></i></span>`;
-  }).join('');
-  const inputs = [0, 1, 2].map(() => `<span class="hm-gh-tile inp"><i></i></span>`).join('');
-  return `<span class="hm-s hm-s-gh${alt ? ' alt' : ''}${bottom ? ' bottom' : ''}${centred ? ' centred' : ''}${cards ? ' cards' : ''}${pulse ? ' pulse' : ''}${brightWall ? ' wall-bright' : ''}${clockAt}${shape}" style="--look-text:${c.text};--look-accent:${c.accent};--look-highlight:${hl}">
+  });
+  const tiles = tileList.slice(0, 4).join('');
+  const inputs = shelf ? tileList.slice(4).join('') : [0, 1, 2].map(() => `<span class="hm-gh-tile inp"><i></i></span>`).join('');
+  return `<span class="hm-s hm-s-gh${alt ? ' alt' : ''}${shelf ? ' shelf' : ''}${bottom ? ' bottom' : ''}${centred ? ' centred' : ''}${cards ? ' cards' : ''}${pulse ? ' pulse' : ''}${brightWall ? ' wall-bright' : ''}${clockAt}${shape}" style="--look-text:${c.text};--look-accent:${c.accent};--look-highlight:${hl}">
     <span class="hm-gh-head">
       ${s.showClock !== false ? `<span class="hm-gh-clock">${clock}</span>` : '<span></span>'}
       ${s.livePreview ? `<span class="hm-gh-pip"><i></i></span>` : ''}
@@ -421,6 +427,8 @@ function renderHomeModel(preset) {
   };
   const screen = q('home-model-screen');
   const alt = lay.view === 'alternative';
+  const shelf = lay.view === 'shelf';
+  if (shelf) Object.assign(lay, { appCards: true, rowsBottom: false, centerRows: false, clockGap: false });
   const now = new Date();
   const clock = homeWallTime(now.getHours(), now.getMinutes());
   const date = now.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'});
@@ -442,8 +450,8 @@ function renderHomeModel(preset) {
   style('sky', theme?.sky || lay.animSky);
   style('light', theme?.light || lay.animLight);
   screen.dataset.tone = lay.surfaceTone;
-  screen.dataset.clock = lay.clockPosition === 'auto' ? (alt ? 'right' : 'left') : lay.clockPosition;
-  screen.className = ['hmv-tv', alt && 'hmv-alt', lay.appCards && 'hmv-cards', lay.appIconFill && 'hmv-fill',
+  screen.dataset.clock = lay.clockPosition === 'auto' ? (alt || shelf ? 'right' : 'left') : lay.clockPosition;
+  screen.className = ['hmv-tv', alt && 'hmv-alt', shelf && 'hmv-shelf', lay.appCards && 'hmv-cards', lay.appIconFill && 'hmv-fill',
     lay.rowsBottom && 'hmv-bottom', lay.centerRows && 'hmv-center', animated && 'hmv-animated',
     lay.clockGap && 'hmv-gap', (lay.showClock || lay.livePreview) && 'hmv-header'].filter(Boolean).join(' ');
   const html = `${!animated && wallpaper ? `<img class="hmv-wall" alt="" src="${esc(wallpaper)}">` : ''}
@@ -715,7 +723,8 @@ function renderHome() {
   }
   document.querySelectorAll('.home-show-row').forEach(row => { row.hidden = !st.supported.ok; });
   // Alternative View's rows have no titles, so no app count beside them.
-  const altView = !!st.layout && st.layout.view === 'alternative';
+  // Nor has the Top Shelf's app grid.
+  const altView = !!st.layout && ['alternative', 'shelf'].includes(st.layout.view);
   HOME_SHOW.forEach(([key, id]) => {
     const el = q(id);
     if (!el) return;
