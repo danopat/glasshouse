@@ -4882,6 +4882,8 @@
  "home.preset.dockDesc": {"text": "Horloge centrée et barre d’apps en bas", "from": "Centred clock and app dock along the bottom"},
  "home.preset.cards": {"text": "Cartes d’apps", "from": "App Cards"},
  "home.preset.cardsDesc": {"text": "Grandes cartes d’apps avec halo de sélection", "from": "Wide app cards with focus glow"},
+ "home.preset.shelf": {"text": "Étagère", "from": "Top Shelf"},
+ "home.preset.shelfDesc": {"text": "Grille d’apps avec dock et, au-dessus, les suggestions de chaque app", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"text": "Tableau complet", "from": "Full Dashboard"},
  "home.preset.fullDesc": {"text": "Aperçu en direct et détails d’image", "from": "Live preview and picture details"},
  "srv.home.layoutExpected": {"text": "disposition attendue", "from": "layout expected"},

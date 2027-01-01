@@ -4838,6 +4838,8 @@
  "home.preset.dockDesc": {"text": "Középre igazított óra és alkalmazásdokk alul", "from": "Centred clock and app dock along the bottom"},
  "home.preset.cards": {"text": "Alkalmazáskártyák", "from": "App Cards"},
  "home.preset.cardsDesc": {"text": "Széles alkalmazáskártyák fókuszfénnyel", "from": "Wide app cards with focus glow"},
+ "home.preset.shelf": {"text": "Felső polc", "from": "Top Shelf"},
+ "home.preset.shelfDesc": {"text": "Alkalmazásrács dokkal, felette az egyes alkalmazások saját ajánlataival", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"text": "Teljes nézet", "from": "Full Dashboard"},
  "home.preset.fullDesc": {"text": "Élő előnézet és képadatok", "from": "Live preview and picture details"},
  "srv.home.layoutExpected": {"text": "elrendezés szükséges", "from": "layout expected"},

@@ -281,6 +281,8 @@ var PRESET_KEYS = [
   'appCards', 'cardFade', 'focusPulse', 'livePreview', 'picture',
   'darkening'
 ];
+// standard, Alternative View, and the Top Shelf: a grid of app cards under the wallpaper.
+var VIEWS = ['standard', 'alternative', 'shelf'];
 var LAYOUT_PRESETS = [
   {
     id: 'classic',
@@ -313,6 +315,18 @@ var LAYOUT_PRESETS = [
     }
   },
   {
+    id: 'shelf',
+    settings: {
+      view: 'shelf', rowsBottom: false, centerRows: false,
+      clockPosition: 'auto', iconShape: 'auto',
+      showClock: true, showLastOn: true, showAppCount: false, showAppLabels: true,
+      appCards: true, cardFade: 0, focusPulse: false,
+      livePreview: false, picture: false, darkening: 60,
+      // The apps' cards, which this view shows above its dock.
+      recommended: true
+    }
+  },
+  {
     id: 'full',
     settings: {
       view: 'standard', rowsBottom: false, centerRows: false,
@@ -330,6 +344,7 @@ function clonePresetSettings(src, withHaRow) {
     out[k] = src[k];
   });
   if (withHaRow) out.haRow = true;
+  if (src.recommended) out.recommended = true;
   return out;
 }
 
@@ -356,6 +371,8 @@ function snapshotPreset(c) {
     out[k] = c[k];
   });
   out.haRow = c.haRow === true;
+  // Switching it on shows a hidden row, so a hidden one is put back as off.
+  out.recommended = c.recommended === true && c.hiddenRows.indexOf('rec') === -1;
   return out;
 }
 
@@ -1144,7 +1161,7 @@ function normalise(raw) {
   if (wakeFix === 'reopen' && raw.remoteWakeFixSettled !== true) wakeFix = 'focus';
   if (WAKE_FIXES.indexOf(wakeFix) !== -1) d.remoteWakeFix = wakeFix;
   d.remoteWakeFixSettled = true;
-  d.view = raw.view === 'alternative' ? 'alternative' : 'standard';
+  d.view = VIEWS.indexOf(raw.view) !== -1 ? raw.view : 'standard';
   d.previewAlways = raw.previewAlways === true;
   d.previewInTile = raw.previewInTile === true;
   d.previewSize = PREVIEW_SIZES.indexOf(raw.previewSize) !== -1 ? raw.previewSize : 'small';
@@ -1518,6 +1535,7 @@ function setLayout(body, cb) {
     iptvModule.setOrder(joinedOrder(iptvModule.rowItems(), body.order));
   }
   if (body.haRow === true) next.hiddenRows = next.hiddenRows.filter(function (r) { return r !== 'ha'; });
+  if (body.recommended === true) next.hiddenRows = next.hiddenRows.filter(function (r) { return r !== 'rec'; });
   if (body.reset === true) {
     var d = defaults();
     next.rows = d.rows;

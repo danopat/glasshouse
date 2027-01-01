@@ -83,13 +83,13 @@ function runAll(done) {
   haAvail = false;
   setup(seeded);
 
-  // 1. status() exposes all 5 presets; full omits haRow when HA is unavailable.
+  // 1. status() exposes every preset; full omits haRow when HA is unavailable.
   home.status(function (st) {
     assert.strictEqual(st.ok, true);
     assert(Array.isArray(st.layoutPresets), 'layoutPresets array present');
     assert.deepEqual(
       st.layoutPresets.map(function (p) { return p.id; }),
-      ['classic', 'dock', 'cards', 'full']
+      ['classic', 'dock', 'cards', 'shelf', 'full']
     );
     var fullOff = st.layoutPresets.filter(function (p) { return p.id === 'full'; })[0];
     assert.strictEqual(fullOff.settings.haRow, undefined);
@@ -135,6 +135,20 @@ function runAll(done) {
         assert.strictEqual(rCards.layout.cardFade, 40);
         assert.strictEqual(rCards.layout.focusPulse, true);
         assert.deepEqual(rCards.layout.hiddenRows, seededHidden);
+
+        // The Top Shelf is a view of its own, which a save keeps and the next preset leaves.
+        home.setLayout({ preset: 'shelf' }, function (rShelf) {
+          assert.strictEqual(rShelf.ok, true);
+          assert.strictEqual(rShelf.layout.view, 'shelf');
+          assert.strictEqual(rShelf.layout.recommended, true);
+          assert.deepEqual(rShelf.layout.hiddenRows, seededHidden.filter(function (r) { return r !== 'rec'; }), 'the apps\' cards are shown');
+          assert.strictEqual(rShelf.previous.recommended, false);
+          home.setLayout({ recommended: rShelf.previous.recommended, hiddenRows: seededHidden }, function (rOff) {
+            assert.strictEqual(rOff.layout.recommended, false, 'Undo switches the cards off again');
+          });
+          assert.strictEqual(home.normalise({ view: 'shelf' }).view, 'shelf');
+          assert.strictEqual(home.normalise({ view: 'nonexistent' }).view, 'standard');
+        });
 
         // 4. Applying 'full' without HA keeps haRow false; with HA available it enables haRow.
         home.setLayout({ preset: 'full' }, function (rFullNoHa) {

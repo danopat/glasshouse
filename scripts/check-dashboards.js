@@ -6084,6 +6084,82 @@ async function visitHomeSaverWake(browser, base, problems) {
   } finally { await page.close(); }
 }
 
+// The Top Shelf view: six cards to a line, Up and Down by line, and the strip at the top fading once scrolled.
+async function visitHomeShelf(browser, base, problems) {
+  const fail = what => problems.push('Home Top Shelf: ' + what);
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  page.on('pageerror', e => fail(e.message));
+  const ids = Array.from({ length: 14 }, (_, i) => 'app' + i);
+  const pixel = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  let recs = [], folder = [];
+  await page.route('**/api/home/**', route => {
+    const pathname = new URL(route.request().url()).pathname;
+    return route.fulfill({ json: pathname === '/api/home/catalogue' ? {
+      ok: true, recommended: recs, apps: ids.map(id => ({ id, title: id, color: '#f1f1f1' })), channels: [], sources: {},
+      devices: [1, 2, 3].map(port => ({ id: 'hdmi' + port, name: 'Input ' + port, port, kind: '' })),
+      order: { app: ids, dev: ['hdmi1', 'hdmi2', 'hdmi3'], ch: [], rec: recs.map(r => r.id) },
+      layout: { view: 'shelf', rowsBottom: true, smoothScroll: false, recommended: true, folder, rows: ['app', 'dev', 'rec', 'ch'], hidden: { app: [], dev: [], ch: [] },
+        channels: [], hintSeen: true, searchHintSeen: true }
+    } : { ok: true, covered: false, kind: null, build: 'one' } });
+  });
+  // Where each key leaves the focus: its row, its place in it, and whether it is all on screen.
+  const press = async (key, row, col) => {
+    await page.keyboard.press(key);
+    const at = await page.evaluate(() => {
+      const tile = document.querySelector('#rows .tile.focus'), r = tile.getBoundingClientRect();
+      return { row: tile.closest('.row').dataset.key, col: +tile.dataset.c, seen: r.top >= 0 && r.bottom <= innerHeight,
+        lifted: document.documentElement.classList.contains('shelf-lifted') };
+    });
+    if (at.row !== row || at.col !== col || !at.seen) fail(key + ' should reach ' + row + ' ' + col + ', not ' + JSON.stringify(at));
+    if (at.lifted === (row === 'rec' || (row === 'app' && col < 6))) fail('the top strip is ' + (at.lifted ? 'gone' : 'shown') + ' at ' + row + ' ' + col);
+  };
+  try {
+    await page.goto(base + '/assets/home.html');
+    await page.waitForSelector('#stage.shelf .tile.app.focus');
+    const lines = await page.evaluate(() => {
+      const tops = {};
+      document.querySelectorAll('#rows .tile.app').forEach(t => { tops[t.offsetTop] = (tops[t.offsetTop] || 0) + 1; });
+      return Object.values(tops).join();
+    });
+    if (lines !== '6,6,2') fail('the lines hold ' + lines + ' cards');
+    await press('ArrowRight', 'app', 1);
+    await press('ArrowRight', 'app', 2);
+    await press('ArrowDown', 'app', 8);
+    await press('ArrowDown', 'app', 13);
+    await press('ArrowDown', 'dev', 0);
+    await press('ArrowUp', 'app', 12);
+    await press('ArrowUp', 'app', 6);
+    await press('ArrowUp', 'app', 0);
+
+    // The second app has cards, and the others none.
+    recs = ['a', 'b', 'c', 'd', 'e'].map(id => ({ id, app: 'app1', title: id, category: '', image: pixel }));
+    folder = ids.slice(5);
+    await page.reload();
+    await page.waitForSelector('#stage.shelf .tile.app.focus');
+    await page.keyboard.press('ArrowRight');
+    await press('ArrowUp', 'rec', 0);
+    const shelf = await page.evaluate(() => {
+      const top = key => document.querySelector('#rows .row[data-key="' + key + '"]').getBoundingClientRect();
+      return { above: top('rec').bottom <= top('app').top + 1, full: document.documentElement.classList.contains('shelf-full') };
+    });
+    if (!shelf.above || !shelf.full) fail('the cards should take the place above the dock: ' + JSON.stringify(shelf));
+    await press('ArrowRight', 'rec', 1);
+    await press('ArrowDown', 'app', 1);
+    await press('ArrowRight', 'app', 2);
+    await page.waitForFunction(() => !document.documentElement.classList.contains('shelf-full') && !document.querySelector('#rows .tile.rec'));
+    await press('ArrowRight', 'app', 3);
+    await press('ArrowRight', 'app', 4);
+    await press('ArrowRight', 'app', 5);
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('#folderGrid .tile.focus');
+    const line = await page.evaluate(() => {
+      const tiles = Array.from(document.querySelectorAll('#folderGrid .tile'));
+      return tiles.filter(t => t.offsetTop === tiles[0].offsetTop).length + ' of ' + tiles.length;
+    });
+    if (line !== '6 of 9') fail('More apps has ' + line + ' cards on its first line');
+  } finally { await page.close(); }
+}
+
 // App icons that fill the tile: edge to edge in each look, in a row no taller than before.
 async function visitHomeFillIcons(browser, base, problems) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
@@ -10971,7 +11047,7 @@ function groups(web, tv) {
       visits: [visitTvDashboard, visitTvPages, visitTvConfigNote, visitTvLanguage, visitTvAudio, visitTvPictureWrites, visitPictureUnavailable, visitTvNonOled, visitTvHuesync, visitTvScreenshots, visitTvAppVpn] },
     { job: 'home', tabs: [], visits: [visitHomeOpensBarSetting, visitHeaderRow, visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitBarsTvTile, visitVolumeDial, visitVolumeLevels, visitInputBarPressCloses, visitInputBarDrawnAgain, visitInputBarSwitchOnOk, visitPreviousInput, visitAppSwitcher, visitOverlayClicks, visitSettingsBarFocus, visitSettingsBarSoundOutput, visitSettingsBarHeight, visitSettingsBarPresses, visitSettingsBarLong, visitSettingsBarPages, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarHaTile, visitHomeBarBesideHome, visitHomeBarScroll, visitHaBar, visitHaCard, visitAskCard, visitHomeHaRow, visitHomeUpDown, visitHomeFolderKeys, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeSearchTop, visitHomeWeather, visitHomeTopOrder, visitHomeTopOrderSetting, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
     { job: 'home', tabs: [], visits: [visitHomeArrangement, visitHomeVisibility, visitHomeColours, visitHomeInputsEditor, visitHomeEditor,
-      visitHomeRecentsHidden, visitHomeSwitcherSettings, visitHomeSaverWake, visitHomePulseRests, visitHomeFillIcons, visitHomeNewsRests, visitHomeUploads, visitHomeShuffle, visitHomeLauncher, visitHomeReadiness, visitAudioOverride, visitAudioPollStill, visitHomeRecents, visitHomeRecentsChannel, visitHomeRecentsOff, visitHomeBackToLast, visitHomeBackLeaves, visitHomeGuide,
+      visitHomeRecentsHidden, visitHomeSwitcherSettings, visitHomeSaverWake, visitHomePulseRests, visitHomeShelf, visitHomeFillIcons, visitHomeNewsRests, visitHomeUploads, visitHomeShuffle, visitHomeLauncher, visitHomeReadiness, visitAudioOverride, visitAudioPollStill, visitHomeRecents, visitHomeRecentsChannel, visitHomeRecentsOff, visitHomeBackToLast, visitHomeBackLeaves, visitHomeGuide,
       visitHomeFadeAndInputs, visitHomeReturnOnce, visitHomeLoadedAhead, visitDragOrder] },
     { job: 'home', tabs: [], visits: [visitPlayerWheel, visitHomeRadioRow, visitHomeInternetTv, visitIptvChannels, visitSameChannel, visitChannelGuide, visitIptvFirstRun, visitRadioCountry, visitIptvOpenLast, visitGuideOpeningTab, visitTvChannels, visitHomeChannelLogos, visitChannelLogoColours, visitTvGuideTile, visitRadioScreenSetting] },
     /*

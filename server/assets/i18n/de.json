@@ -1620,6 +1620,8 @@
  "home.preset.dockDesc": {"text": "Zentrierte Uhr und App-Dock am unteren Rand", "from": "Centred clock and app dock along the bottom"},
  "home.preset.cards": {"text": "App-Karten", "from": "App Cards"},
  "home.preset.cardsDesc": {"text": "Breite App-Karten, die bei Auswahl leuchten", "from": "Wide app cards with focus glow"},
+ "home.preset.shelf": {"text": "Oberes Regal", "from": "Top Shelf"},
+ "home.preset.shelfDesc": {"text": "App-Raster mit Dock, darüber die eigenen Empfehlungen jeder App", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"text": "Volle Übersicht", "from": "Full Dashboard"},
  "home.preset.fullDesc": {"text": "Live-Vorschau und Bilddetails", "from": "Live preview and picture details"},
  "srv.home.layoutExpected": {"text": "Layout erwartet", "from": "layout expected"},

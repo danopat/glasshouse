@@ -5750,6 +5750,8 @@
     "text": "Centrirani sat i traka sa aplikacijama duž donje ivice",
     "from": "Centred clock and app dock along the bottom"
   },
+  "home.preset.shelf": {"text": "Gornja polica", "from": "Top Shelf"},
+  "home.preset.shelfDesc": {"text": "Mreža aplikacija sa dokom, a iznad njega predlozi svake aplikacije", "from": "App grid with a dock, and each app’s own picks above it"},
   "home.preset.full": {
     "text": "Puna kontrolna tabla",
     "from": "Full Dashboard"

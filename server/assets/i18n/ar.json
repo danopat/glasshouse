@@ -4882,6 +4882,8 @@
  "home.preset.dockDesc": {"text": "ساعة في المنتصف وشريط تطبيقات في الأسفل", "from": "Centred clock and app dock along the bottom"},
  "home.preset.cards": {"text": "بطاقات التطبيقات", "from": "App Cards"},
  "home.preset.cardsDesc": {"text": "بطاقات تطبيقات عريضة مع توهج التركيز", "from": "Wide app cards with focus glow"},
+ "home.preset.shelf": {"text": "الرف العلوي", "from": "Top Shelf"},
+ "home.preset.shelfDesc": {"text": "شبكة تطبيقات مع شريط سفلي، وفوقه ما يقترحه كل تطبيق", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"text": "لوحة كاملة", "from": "Full Dashboard"},
  "home.preset.fullDesc": {"text": "معاينة مباشرة وتفاصيل الصورة", "from": "Live preview and picture details"},
  "srv.home.layoutExpected": {"text": "التخطيط متوقع", "from": "layout expected"},

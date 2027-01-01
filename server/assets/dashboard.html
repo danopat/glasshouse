@@ -1881,7 +1881,7 @@ function homeRowRows(kind, d) {
   r.push(homeSortRow(kind, d));
   if (kind === 'app') {
     // Alternative View's rows have no titles, so no app count beside them.
-    var unused = lay.view === 'alternative', countRow = homeSwitchRow(d, 'showAppCount', t('home.showAppCount', 'App count'),
+    var unused = lay.view === 'alternative' || lay.view === 'shelf', countRow = homeSwitchRow(d, 'showAppCount', t('home.showAppCount', 'App count'),
       t('home.showAppCountDesc', 'Beside the Apps row: how many of the TV’s apps it shows.'), 'homeShow', lay.showAppCount !== false);
     if (unused) { countRow.act = null; countRow.cls = 'off'; countRow.hint = t('home.showAppCountAlt', 'Not shown in Alternative View, whose rows have no titles.'); }
     r.push(countRow);
