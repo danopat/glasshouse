@@ -711,7 +711,7 @@ The Home news rest check reads the scrolling news line: it must scroll, wait whi
 
 The Home pulse check reads the animation on the app in focus as a square tile, a card, a shaped tile without its name and in the Alternative View, there also with an icon that fills its tile. Each must pulse, stop while the screen saver covers Home, and pulse again after it.
 
-The Home Top Shelf check gives the view fourteen apps and three inputs. The cards must stand six to a line, Up and Down must go by line and on to the inputs and back, the tile in focus must always be on screen, and the strip at the top must fade once the page has scrolled.
+The Home Top Shelf check gives the view fourteen apps and three inputs. The cards must stand six to a line, Up and Down must go by line and on to the inputs and back, the tile in focus must always be on screen, and the strip at the top must fade once the page has scrolled. With cards for the first app, they must stand above the dock in place of Last watched, be reached with Up at once after moving to the app, lead back to it with Down, and give way to Last watched on an app without any. More apps must open six cards to a line.
 
 The Home return check simulates the previous app still covering Home on the first heartbeat. The page must leave its resting state promptly whether webOS shows the page or sends the relaunch first.
 

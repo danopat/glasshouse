@@ -4883,7 +4883,7 @@
  "home.preset.cards": {"text": "Cartões de apps", "from": "App Cards"},
  "home.preset.cardsDesc": {"text": "Cartões largos de apps com brilho de foco", "from": "Wide app cards with focus glow"},
  "home.preset.shelf": {"text": "Prateleira", "from": "Top Shelf"},
- "home.preset.shelfDesc": {"text": "Grade de apps com dock sob um papel de parede em tela cheia", "from": "App grid with a dock under a full-screen wallpaper"},
+ "home.preset.shelfDesc": {"text": "Grade de apps com dock e, acima, as sugestões de cada app", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"text": "Painel completo", "from": "Full Dashboard"},
  "home.preset.fullDesc": {"text": "Prévia ao vivo e detalhes da imagem", "from": "Live preview and picture details"},
  "srv.home.layoutExpected": {"text": "layout esperado", "from": "layout expected"},

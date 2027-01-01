@@ -1345,7 +1345,7 @@
  "home.preset.dock": {"from": "Bottom Dock", "text": "Spodní dok"},
  "home.preset.dockDesc": {"from": "Centred clock and app dock along the bottom", "text": "Hodiny uprostřed a dok aplikací podél spodního okraje"},
  "home.preset.shelf": {"text": "Horní police", "from": "Top Shelf"},
- "home.preset.shelfDesc": {"text": "Mřížka aplikací s dokem pod tapetou přes celou obrazovku", "from": "App grid with a dock under a full-screen wallpaper"},
+ "home.preset.shelfDesc": {"text": "Mřížka aplikací s dokem a nad ním vlastní tipy každé aplikace", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"from": "Full Dashboard", "text": "Plný ovládací panel"},
  "home.preset.fullDesc": {"from": "Live preview and picture details", "text": "Živý náhled a podrobnosti o obrazu"},
  "home.presets.desc": {"from": "Pick a preset as a starting point, then fine-tune any setting below. Your apps, inputs and wallpapers stay as they are.", "text": "Zvolte předvolbu jako výchozí bod a potom doladěte libovolné nastavení níže. Aplikace, vstupy a tapety zůstanou beze změny."},

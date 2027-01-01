@@ -321,7 +321,9 @@ var LAYOUT_PRESETS = [
       clockPosition: 'auto', iconShape: 'auto',
       showClock: true, showLastOn: true, showAppCount: false, showAppLabels: true,
       appCards: true, cardFade: 0, focusPulse: false,
-      livePreview: false, picture: false, darkening: 60
+      livePreview: false, picture: false, darkening: 60,
+      // The apps' cards, which this view shows above its dock.
+      recommended: true
     }
   },
   {
@@ -342,6 +344,7 @@ function clonePresetSettings(src, withHaRow) {
     out[k] = src[k];
   });
   if (withHaRow) out.haRow = true;
+  if (src.recommended) out.recommended = true;
   return out;
 }
 
@@ -368,6 +371,8 @@ function snapshotPreset(c) {
     out[k] = c[k];
   });
   out.haRow = c.haRow === true;
+  // Switching it on shows a hidden row, so a hidden one is put back as off.
+  out.recommended = c.recommended === true && c.hiddenRows.indexOf('rec') === -1;
   return out;
 }
 
@@ -1530,6 +1535,7 @@ function setLayout(body, cb) {
     iptvModule.setOrder(joinedOrder(iptvModule.rowItems(), body.order));
   }
   if (body.haRow === true) next.hiddenRows = next.hiddenRows.filter(function (r) { return r !== 'ha'; });
+  if (body.recommended === true) next.hiddenRows = next.hiddenRows.filter(function (r) { return r !== 'rec'; });
   if (body.reset === true) {
     var d = defaults();
     next.rows = d.rows;

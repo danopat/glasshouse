@@ -1440,7 +1440,7 @@
  "home.preset.dock": {"from": "Bottom Dock", "text": "Apatinis dokas"},
  "home.preset.dockDesc": {"from": "Centred clock and app dock along the bottom", "text": "Laikrodis centre ir programų dokas apačioje"},
  "home.preset.shelf": {"text": "Viršutinė lentyna", "from": "Top Shelf"},
- "home.preset.shelfDesc": {"text": "Programų tinklelis su doku po viso ekrano fonu", "from": "App grid with a dock under a full-screen wallpaper"},
+ "home.preset.shelfDesc": {"text": "Programų tinklelis su doku, o virš jo – kiekvienos programos pasiūlymai", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"from": "Full Dashboard", "text": "Visas skydelis"},
  "home.preset.fullDesc": {"from": "Live preview and picture details", "text": "Gyva peržiūra ir vaizdo informacija"},
  "home.presets.desc": {"from": "Pick a preset as a starting point, then fine-tune any setting below. Your apps, inputs and wallpapers stay as they are.", "text": "Pasirinkite išankstinį nustatymą kaip pradžią, tada patikslinkite bet kurį žemiau esantį nustatymą. Jūsų programos, įvestys ir ekrano fonai lieka nepakeisti."},

@@ -140,7 +140,12 @@ function runAll(done) {
         home.setLayout({ preset: 'shelf' }, function (rShelf) {
           assert.strictEqual(rShelf.ok, true);
           assert.strictEqual(rShelf.layout.view, 'shelf');
-          assert.deepEqual(rShelf.layout.hiddenRows, seededHidden);
+          assert.strictEqual(rShelf.layout.recommended, true);
+          assert.deepEqual(rShelf.layout.hiddenRows, seededHidden.filter(function (r) { return r !== 'rec'; }), 'the apps\' cards are shown');
+          assert.strictEqual(rShelf.previous.recommended, false);
+          home.setLayout({ recommended: rShelf.previous.recommended, hiddenRows: seededHidden }, function (rOff) {
+            assert.strictEqual(rOff.layout.recommended, false, 'Undo switches the cards off again');
+          });
           assert.strictEqual(home.normalise({ view: 'shelf' }).view, 'shelf');
           assert.strictEqual(home.normalise({ view: 'nonexistent' }).view, 'standard');
         });

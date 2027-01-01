@@ -116,9 +116,12 @@ A compact layout featuring rounded translucent tiles, a smaller clock on the rig
 A view chosen with the **Top Shelf** starting layout, in the manner of Apple TV's home screen:
 
 * The wallpaper fills the screen, with a soft graphite gradient where there is none (black with the **Black** colour). The clock is small in the top right corner unless **Clock position** says otherwise, and Last watched stands above the dock.
-* The apps are cards, six to a line, the first line in a translucent dock. An app without a card picture has its icon on the colour the app gives. The card in focus grows and casts a shadow, and only it is named; **App labels** off leaves the name out.
+* An app in the dock's line with [Recommended](#recommended-row) cards has them above the dock in place of Last watched, four across. They follow about 0.3 s after the highlight stops on an app, so that running along the dock does not load every app's pictures. **Up** goes to them and **Down** back to the app. They stand there wherever the Recommended row is in the order, which still sets its place while arranging.
+* The apps are cards, six to a line, the first line in a translucent dock. An app without a card picture has its icon on the colour the app gives. The card in focus grows and casts a shadow, and only it is named; **App labels** off leaves the name out. **More apps** opens as a panel of the same cards.
 * **Up** and **Down** move a line at a time, then on to the next row. **Left** and **Right** run on from one line to the next, as does moving a tile while arranging.
 * Past the first line the page scrolls to keep the line in focus in the middle, and the clock and Last watched fade out.
+
+The starting layout switches **Recommended** on and shows its row if it was hidden; **Undo** switches it off again where it was off or hidden. Another starting layout leaves it as it is. The cards' pictures come from each app's own servers. On a TV that reports no recommendations, or with the row off, Last watched stays.
 
 **Apps as cards**, **Icon shape**, **Rows along the bottom**, **Centre the rows** and **Space under the clock** have no effect in it, and there is no app count. Switching **Alternative View** on, or choosing another starting layout, leaves it.
 
@@ -150,10 +153,10 @@ The **Inputs** row displays the TV's tuner, HDMI ports, and connected media/cast
 The **Recommended** row surfaces content cards provided by installed streaming apps:
 
 * **Content cards:** Displays titles that apps put on LG's Home, such as Netflix's *Continue watching*, Prime Video picks, Disney+, HBO Max, and YouTube, with each app's artwork, title, and category. Pressing **OK** opens the app directly at that title.
-* **App-specific filtering:** When an app is focused in the Apps row (via remote keys or pointer), the Recommended row filters to show only cards from that service (*From Netflix*), accessible by pressing **Down**. When focusing a tile with no recommendations (such as an input or LG Home), cards from all apps are shown in the Apps row's order. Hidden apps show no recommendations.
+* **App-specific filtering:** When an app is focused in the Apps row (via remote keys or pointer), the Recommended row filters to show only cards from that service (*From Netflix*), accessible by pressing **Down** (**Up** in [Top Shelf](#top-shelf), which shows no other apps' cards). When focusing a tile with no recommendations (such as an input or LG Home), cards from all apps are shown in the Apps row's order. Hidden apps show no recommendations.
 * **Row positioning:** The row appears under Apps by default and can be reordered like other rows, though individual cards within it are ordered by the respective streaming apps.
 * **Privacy:** Artwork is loaded directly from each app's own servers, as on LG's Home; no extra telemetry is sent.
-* **Availability:** Switched off by default in the Recommended row settings on the dashboard or TV app. Supported on webOS 10 and webOS 4.10; on TVs where the system reports no app recommendations (such as a C2 on webOS 9.2), the row remains hidden and the switch indicates none are available.
+* **Availability:** Switched off by default, and on by the **Top Shelf** starting layout, in the Recommended row settings on the dashboard or TV app. Supported on webOS 10 and webOS 4.10; on TVs where the system reports no app recommendations (such as a C2 on webOS 9.2), the row remains hidden and the switch indicates none are available.
 
 ## Home Assistant row
 
@@ -307,7 +310,7 @@ Five presets apply layout and appearance bundles in one click without changing y
 * **Classic:** Left clock, all rows, app labels on, and full darkening.
 * **Bottom Dock:** Centred clock and squircle app icons docked along the bottom with lighter darkening (`45%`) and no input or channel rows.
 * **App Cards:** Wide app cards with `40%` card transparency and focus pulse glow, leaving the channel and recommended rows off.
-* **Top Shelf:** The [Top Shelf](#top-shelf) view with lighter darkening (`60%`).
+* **Top Shelf:** The [Top Shelf](#top-shelf) view with lighter darkening (`60%`) and the Recommended row on.
 * **Full Dashboard:** Live preview, picture details and every row switched on (including the Home Assistant row where entities are set up).
 
 Every setting remains editable afterwards, and **Undo** puts the previous visual settings back.

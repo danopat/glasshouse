@@ -942,7 +942,11 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 #stage.shelf .tile.app{width:256px;height:196px;margin:0 32px 22px 0;padding:0;opacity:1}
 #stage.shelf .tile.app:nth-child(6n){margin-right:0}
 #stage.shelf .tile.app .card{width:256px;height:144px;border-radius:26px;-webkit-transition:-webkit-transform .2s ease-out;transition:transform .2s ease-out}
+/* A soft light across the top of the card in focus, in place of the cards' ring. */
 .shelf .tile.app .card:after{display:none}
+#stage.shelf .tile.app.focus .card:after{display:block;top:0;left:0;right:0;bottom:0;border:0;border-radius:inherit;-webkit-animation:none;animation:none;
+  background:linear-gradient(165deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 42%,rgba(255,255,255,0) 60%)}
+.tone-black #stage.shelf .tile.app.focus .card:after{display:none}
 #stage.shelf .tile.app .card img.logo{border-radius:26px}
 #stage.shelf .tile.app .card>img:not(.logo),#stage.shelf .tile.app .card>.mono{width:112px;height:112px;line-height:112px;font-size:60px;border-radius:24px}
 .shelf .tile.app .card>.mono{background:none}
@@ -959,8 +963,35 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 .shelf.no-app-labels .tile.app .nm{display:none}
 .shelf .tile.dev,.shelf .tile.ch,.shelf .tile.rec{border-radius:26px;-webkit-transition:-webkit-transform .2s ease-out;transition:transform .2s ease-out}
 .shelf .tile.dev{width:406px;margin-right:24px}
-.shelf .dev.focus:not(.live),.shelf .ch.focus:not(.live),.shelf .rec.focus{-webkit-transform:scale(1.03);transform:scale(1.03)}
-.shelf .rec .pic{border-radius:16px}
+.shelf .dev.focus:not(.live),.shelf .ch.focus:not(.live){-webkit-transform:scale(1.03);transform:scale(1.03)}
+/* The shelf: the cards of the app in focus, four across above the dock, where
+   Last watched is for an app without any. While arranging it is a row again. */
+.shelf:not(.arranging) .row[data-key="rec"]{position:absolute;left:0;right:0;top:236px;margin:0}
+.shelf:not(.arranging) .row[data-key="rec"] .wrap{padding-top:22px;padding-bottom:22px;margin-top:-12px;
+  -webkit-animation:shelfIn .35s ease-out;animation:shelfIn .35s ease-out}
+@-webkit-keyframes shelfIn{from{opacity:0}to{opacity:1}}
+@keyframes shelfIn{from{opacity:0}to{opacity:1}}
+.shelf #now>div{-webkit-transition:opacity .25s;transition:opacity .25s}
+.shelf-full .shelf #now>div:not(#when){opacity:0}
+#stage.shelf .tile.rec,#stage.shelf .tile.rec.focus{width:406px;margin-right:24px;padding:0;background:none;box-shadow:none;outline-color:transparent;color:#ece7df;border-radius:22px}
+.shelf .rec .pic{width:406px;height:228px;border-radius:22px;-webkit-transition:-webkit-transform .2s ease-out;transition:transform .2s ease-out}
+#stage.shelf .rec.focus .pic{-webkit-transform:scale(1.06);transform:scale(1.06);box-shadow:0 22px 44px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.28)}
+.tone-black #stage.shelf .rec.focus .pic{box-shadow:0 0 0 3px #ece7df}
+.shelf .rec .nm{font-size:23px;margin-top:16px}
+/* Over the shadow of the card in focus, which would dim them. */
+.shelf .rec .nm,.shelf .rec .cat{position:relative;z-index:1}
+#stage.shelf .rec.focus .nm{color:#fff}
+#stage.shelf .rec .cat{font-size:19px;color:#b5b1ac;margin-top:2px}
+/* More apps, as a folder of the same cards on a panel like the dock. */
+.shelf #folder{padding:130px 90px 0;background:rgba(8,9,11,.93)}
+.shelf #folder h2{text-align:center;font-size:46px}
+.shelf #folder .gwrap{height:auto;max-height:734px;padding:40px 22px 18px;border-radius:40px;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.tone-black .shelf #folder{background:#000}
+.tone-black .shelf #folder .gwrap{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.shelf #folderGrid{width:1696px;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+#stage.shelf #folderGrid .tile.app .nm{margin-top:18px;opacity:0}
+#stage.shelf #folderGrid .tile.app.focus .nm{opacity:1}
+#stage.shelf #folderGrid .tile.app.focus{background:none;outline-color:transparent}
 .shelf #rows .tile.app:before{width:226px;margin-left:-113px;top:-6px}
 .shelf #rows .tile.app:after{top:144px;width:200px;margin-left:-100px}
 </style>
@@ -1577,7 +1608,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   function recCards() {
     var all = [];
     (data.order.rec || []).forEach(function (id) { var it = byId('rec', id); if (it) all.push(it); });
-    if (!recApp) return all;
+    if (!recApp) return shelfOn() ? [] : all;
     return all.filter(function (it) { return it.app === recApp; });
   }
   function hasCards(app) {
@@ -1586,11 +1617,46 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   }
   function followApps() {
     if (state.arranging || state.bar >= 0 || state.rail || rowKey() !== 'app') return;
+    if (shelfOn()) return aimShelf();
     var it = items('app')[colOf('app')];
     var app = it && hasCards(it.id) ? it.id : null;
     if (app === recApp) return;
     recApp = app;
     renderRec();
+  }
+  /*
+   * On the Top Shelf view the cards stand above the dock, as the shelf, for an
+   * app in the dock's line that has some; Last watched is there for one that has
+   * none. They follow once the focus has rested on the app, so that running
+   * along the dock does not fetch every app's pictures, and at once when Home
+   * opens or Up goes to them.
+   */
+  var SHELF_DWELL_MS = 300;
+  var shelfTimer = null, shelfAimed = false;
+  function shelfApp() {
+    var c = colOf('app'), it = items('app')[c];
+    return it && gridLine(c) === 0 && hasCards(it.id) ? it.id : null;
+  }
+  function aimShelf() {
+    clearTimeout(shelfTimer);
+    shelfTimer = null;
+    // Further down the grid the shelf is off the screen, and stays as it was.
+    if (gridLine(colOf('app')) > 0 || (shelfAimed && shelfApp() === recApp)) return;
+    shelfTimer = setTimeout(fillShelf, shelfAimed ? SHELF_DWELL_MS : 0);
+    shelfAimed = true;
+  }
+  function fillShelf() {
+    clearTimeout(shelfTimer);
+    shelfTimer = null;
+    if (!data || !shelfOn() || state.arranging || rowKey() !== 'app') return;
+    var app = shelfApp();
+    if (app === recApp) return;
+    recApp = app;
+    state.col.rec = 0;
+    var tr = trackOf('rec');
+    tr.x = tr.target = tr.v = tr.gv = 0;
+    rowChanged('rec');
+    render();
   }
   // Only the Recommended row is redrawn, from its first card, leaving the Apps row moving under the pointer alone.
   function renderRec() {
@@ -1626,6 +1692,23 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   function nextShown(ri, dir) {
     for (var i = ri; i >= 0 && i < layout.rows.length; i += dir) if (shown(i)) return i;
     return ri;
+  }
+  // The rows from top to bottom: as the layout has them, but the Top Shelf view has the cards above them all.
+  function rowsDown() {
+    var down = layout.rows.map(function (kind, i) { return i; }), rec = layout.rows.indexOf('rec');
+    if (shelfOn() && !state.arranging && rec > 0) down.unshift(down.splice(rec, 1)[0]);
+    return down;
+  }
+  // The shown row above (-1) or below (1) a row, or the row itself when there is none.
+  function rowBeside(ri, dir) {
+    var down = rowsDown();
+    for (var i = down.indexOf(ri) + dir; i >= 0 && i < down.length; i += dir) if (shown(down[i])) return down[i];
+    return ri;
+  }
+  // Where Home starts: the first row shown, under the shelf's cards where there are any.
+  function startRow() {
+    var first = nextShown(0, 1);
+    return shelfOn() && layout.rows[first] === 'rec' ? rowBeside(first, 1) : first;
   }
   // -1, only while arranging, is the row's Order, left of its first tile.
   function colOf(kind) {
@@ -1707,7 +1790,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
     var html = '', sections = [];
     barWidths = [];
     timedChannels = [];
-    if (!shown(state.row)) state.row = nextShown(0, 1);
+    if (!shown(state.row)) state.row = startRow();
+    var shelfFull = shelfOn() && !state.arranging && items('rec').length > 0;
+    document.documentElement.classList.toggle('shelf-full', shelfFull);
     layout.rows.forEach(function (kind, ri) {
       var list = items(kind);
       var unavail = kind === 'ha' && !haRowActive();
@@ -2483,7 +2568,8 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
    * the line in focus in the middle of the screen.
    */
   function shelfScroll(box, active) {
-    var first = nextShown(0, 1) === +active.getAttribute('data-row'), key = keyOf(active);
+    var key = keyOf(active), first = startRow() === +active.getAttribute('data-row');
+    if (key === 'rec' && !state.arranging) return 0;
     var line = isGrid(key) ? gridLine(Math.max(0, colOf(key))) : 0;
     if (first && line === 0) return 0;
     var tile = isGrid(key) ? active.querySelectorAll('.tile')[line * GRID_COLS] : null;
@@ -2603,7 +2689,10 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
     var track = rowEl && rowEl.querySelector('.track'), wrap = rowEl && rowEl.querySelector('.wrap');
     if (!track || !wrap) return null;
     var view = wrap.clientWidth - 44, tr = trackOf(key);
-    tr.max = Math.max(0, track.scrollWidth - view);
+    var first = track.firstElementChild, last = track.lastElementChild;
+    // The shelf's card in focus grows past the row's end, which scrollWidth counts.
+    var width = key === 'rec' && shelfOn() && last ? last.offsetLeft - first.offsetLeft + last.offsetWidth : track.scrollWidth;
+    tr.max = Math.max(0, width - view);
     return { track: track, view: view };
   }
 
@@ -3843,6 +3932,8 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   }
 
   function move(dr, dc, wheel) {
+    // Up to the shelf before it has followed the focus: fill it first, so that Up is not taken for the top of the rows.
+    if (dr < 0 && !state.rail && shelfTimer && !state.arranging) fillShelf();
     var onSort = colOf(rowKey()) === -1;
     var fromKey = rowKey(), fromCol = colOf(fromKey), fromRow = state.row;
     // Left of any row's first tile is the search rail, outside arranging;
@@ -3853,7 +3944,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
       return;
     }
     if (!state.arranging && searchOn() && ((dc < 0 && colOf(rowKey()) === 0) ||
-        (dr < 0 && !wheel && layout.searchTop && !(isGrid(rowKey()) && gridLine(colOf(rowKey())) > 0) && !shown(nextShown(state.row - 1, -1))))) {
+        (dr < 0 && !wheel && layout.searchTop && !(isGrid(rowKey()) && gridLine(colOf(rowKey())) > 0) && rowBeside(state.row, -1) === state.row))) {
       state.rail = true;
       return applyFocus();
     }
@@ -3865,10 +3956,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
         return applyFocus();
       }
     }
-    if (dr) {
-      var to = nextShown(state.row + dr, dr);
-      if (to >= 0 && to < layout.rows.length && shown(to)) state.row = to;
-    }
+    if (dr) state.row = rowBeside(state.row, dr);
     if (wheel && state.row === fromRow) return;
     // Up and down from a row's Order go to the next row's.
     if (dr && onSort) state.col[rowKey()] = -1;
@@ -3876,7 +3964,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
     // view, not pulled back to the tile focused before.
     var kind = rowKey(), span = state.arranging ? null : inView(kind), c = colOf(kind);
     var outside = span && c >= 0 && (c < span[0] || c > span[1]);
-    var under = dr && !onSort && !state.arranging && state.row !== fromRow && fromCol >= 0 ? columnUnder(fromKey, fromCol, kind, dr) : -1;
+    // Down from the shelf goes back to the app whose cards they are.
+    var toOwner = fromKey === 'rec' && isGrid(kind);
+    var under = dr && !toOwner && !onSort && !state.arranging && state.row !== fromRow && fromCol >= 0 ? columnUnder(fromKey, fromCol, kind, dr) : -1;
     if (under >= 0) {
       state.col[kind] = under;
       outside = false;
@@ -4620,7 +4710,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
     folder.col = Math.max(0, Math.min(folder.col, folder.apps.length - 1));
     var html = '';
     folder.apps.forEach(function (a, i) {
-      html += '<div class="tile app" data-f="' + i + '">' + appIcon(a) + '<div class="nm">' + esc(a.title) + '</div></div>';
+      html += '<div class="tile app" data-f="' + i + '">' + (shelfOn() ? appArt(a) : appIcon(a)) + '<div class="nm">' + esc(a.title) + '</div></div>';
     });
     $('folderGrid').innerHTML = html;
     focusFolder();
@@ -4716,7 +4806,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
       recents.loading = recents.leaving = false;
       if (action === 'none') return;
       if (!r || !r.ok || !window.GlasshouseSwitcher) {
-        state.row = nextShown(0, 1); state.col[rowKey()] = 0;
+        state.row = startRow(); state.col[rowKey()] = 0;
         return applyFocus();
       }
       var target = action === 'last' && r.target;

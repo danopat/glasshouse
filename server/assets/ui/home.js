@@ -129,7 +129,7 @@ function homePresetMeta() {
     },
     shelf: {
       name: t('home.preset.shelf', 'Top Shelf'),
-      desc: t('home.preset.shelfDesc', 'App grid with a dock under a full-screen wallpaper')
+      desc: t('home.preset.shelfDesc', 'App grid with a dock, and each app’s own picks above it')
     },
     full: {
       name: t('home.preset.full', 'Full Dashboard'),

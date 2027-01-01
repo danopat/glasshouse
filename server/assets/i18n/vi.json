@@ -4877,7 +4877,7 @@
  "home.preset.cards": {"text": "Thẻ ứng dụng", "from": "App Cards"},
  "home.preset.cardsDesc": {"text": "Thẻ ứng dụng rộng với ánh sáng tiêu điểm", "from": "Wide app cards with focus glow"},
  "home.preset.shelf": {"text": "Kệ trên cùng", "from": "Top Shelf"},
- "home.preset.shelfDesc": {"text": "Lưới ứng dụng với thanh dock dưới hình nền toàn màn hình", "from": "App grid with a dock under a full-screen wallpaper"},
+ "home.preset.shelfDesc": {"text": "Lưới ứng dụng với thanh dock, phía trên là đề xuất của từng ứng dụng", "from": "App grid with a dock, and each app’s own picks above it"},
  "home.preset.full": {"text": "Bảng đầy đủ", "from": "Full Dashboard"},
  "home.preset.fullDesc": {"text": "Xem trước trực tiếp và thông tin hình ảnh", "from": "Live preview and picture details"},
  "srv.home.layoutExpected": {"text": "cần dữ liệu bố cục", "from": "layout expected"},

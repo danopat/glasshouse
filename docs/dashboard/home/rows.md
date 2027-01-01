@@ -54,7 +54,7 @@ Radio stations [on Home](../iptv/channels.md) have a row of their own, below IPT
 
 This row shows what your streaming apps put on LG's Home, such as Netflix's *Continue watching*. **OK** opens the app at that title.
 
-With an app highlighted, press **Down** to see that app's titles only. The pictures come straight from each app's own servers, as on LG's Home.
+With an app highlighted, press **Down** to see that app's titles only. In the **Top Shelf** layout they are above the apps, so press **Up**. The pictures come straight from each app's own servers, as on LG's Home.
 
 It is off to begin with, and works on webOS 10 and 4.10. Other TVs may have no recommendations to show.
 

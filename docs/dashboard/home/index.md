@@ -59,7 +59,7 @@ A starting layout changes how Home looks, never your apps, inputs, channels or w
 | **Classic** | The clock on the left, every row and app names |
 | **Bottom Dock** | A centred clock with apps along the bottom, and no input or channel rows |
 | **App Cards** | Wide, see-through app cards, without channels or Recommended |
-| **Top Shelf** | A grid of app cards with a dock, under your wallpaper, much like Apple TV's home screen |
+| **Top Shelf** | A grid of app cards with a dock, and the highlighted app's own picks above it, much like Apple TV's home screen |
 | **Full Dashboard** | Every row, live preview and picture details |
 
 ## What is on screen
@@ -74,7 +74,7 @@ A starting layout changes how Home looks, never your apps, inputs, channels or w
 | **[Recommended](rows.md#recommended)** | Shows and films from your streaming apps |
 | **[Home Assistant](rows.md#home-assistant)** | Your lights, switches, blinds and more |
 
-A row with nothing in it isn't shown. Recommended and Home Assistant are off to begin with.
+A row with nothing in it isn't shown. Recommended and Home Assistant are off to begin with; **Top Shelf** switches Recommended on.
 
 ## Buttons
 
